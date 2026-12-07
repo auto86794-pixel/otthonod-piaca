@@ -5,7 +5,7 @@ import { useId, useState } from "react";
 const FAQS = [
   {
     q: "Mennyibe kerül az értékbecslés?",
-    a: "Az ingyenes, személyes értékbecslés kötelezettségmentes. Az egyeztetés után eldöntheted, szeretnél-e együtt dolgozni velem az ingatlanod eladásán. Az online kalkulátor ettől különálló, mintaáras tájékozódási lehetőség.",
+    a: "Az ingyenes, személyes értékbecslés kötelezettségmentes. Az egyeztetés után eldöntheted, szeretnél-e együtt dolgozni velem az ingatlanod eladásán. Az űrlap elküldése után telefonon egyeztetünk a következő lépésről.",
   },
   {
     q: "Kell előre fizetnem valamit?",

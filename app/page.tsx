@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Brand from "./Brand";
 import LeadForm from "./LeadForm";
-import ValueCalculator from "./ValueCalculator";
 import ProcessSection from "./ProcessSection";
 import FaqSection from "./FaqSection";
 import LeadMagnetSection from "./LeadMagnetSection";
@@ -23,14 +22,16 @@ const icons = [
   </svg>,
 ];
 export default function Home() {
+  const contactName = process.env.NEXT_PUBLIC_CONTACT_NAME?.trim();
+
   return (
     <>
       <header>
         <div className="header-inner">
           <Brand />
           <nav aria-label="Fő navigáció">
-            <a href="#miert">Miért velünk?</a>
-            <a href="#folyamat">Így dolgozunk</a>
+            <a href="#miert">Miért velem?</a>
+            <a href="#folyamat">Így dolgozom</a>
             <a href="#kapcsolat">Kapcsolat</a>
           </nav>
           <a className="button primary header-cta" href="#kapcsolat">
@@ -51,9 +52,13 @@ export default function Home() {
             <h1>Eladod a lakásod?<br />Tudd meg,<br />mennyit ér.</h1>
             <p className="hero-description">Ingyenes, személyes értékbecslés Debrecenben és környékén. Átgondolt árazás és támogatás az első egyeztetéstől a kulcsátadásig.</p>
             <div className="hero-actions">
-              <a className="button primary" href="#kapcsolat">
+              <a className="button primary" href="#kapcsolat" aria-describedby="hero-callback-note">
                 Kérem az értékbecslést <span aria-hidden="true">→</span>
               </a>
+              <p className="hero-callback-note" id="hero-callback-note">
+                <strong>Ingyenes és kötelezettségmentes.</strong> Visszahívlak, és egyeztetünk.
+                {contactName && <span className="hero-contact-name">{contactName} · ingatlanközvetítő</span>}
+              </p>
               <a className="button secondary" href="#folyamat">
                 Megismerem a folyamatot
               </a>
@@ -72,20 +77,20 @@ export default function Home() {
         <div
           id="miert"
           className="benefits wrap"
-          aria-label="Amiben segítünk"
+          aria-label="Amiben segítek"
         >
           {[
             {
               title: "Reális piaci ár",
-              text: "Naprakész helyismeretünk és piaci rálátásunk alapján reális, versenyképes árat határozunk meg.",
+              text: "Helyi összehasonlítások alapján olyan induló árat javaslok, amely illik az ingatlanodhoz és a piachoz.",
             },
             {
               title: "Átgondolt megjelenés",
-              text: "Gondoskodunk a vonzó bemutatásról, hogy az ingatlanod a legjobb oldalát mutassa a vevők számára.",
+              text: "Segítek úgy bemutatni az ingatlanodat, hogy a vevők rögtön lássák az erősségeit.",
             },
             {
               title: "Személyes támogatás",
-              text: "Végig melletted vagyunk – az első egyeztetéstől a sikeres átadásig, átláthatóan és érthetően.",
+              text: "Az első egyeztetéstől a kulcsátadásig tudni fogod, hol tartunk, és mi következik.",
             },
           ].map((item, i) => (
             <article key={item.title}>
@@ -97,20 +102,36 @@ export default function Home() {
         </div>
         </section>
         <section
-          className="section calculator-section"
+          className="section valuation-section"
           id="ertekbecsles"
-          aria-labelledby="calc-title"
+          aria-labelledby="valuation-title"
         >
           <div className="section-inner wrap">
-            <p className="eyebrow">ELSŐ LÉPÉS AZ ELADÁS FELÉ</p>
-            <h2 className="section-title" id="calc-title">
-              Mennyit érhet a lakásod?
+            <p className="eyebrow">SZEMÉLYES ÉRTÉKBECSLÉS</p>
+            <h2 className="section-title" id="valuation-title">
+              Miből állapítom meg a lakásod reális árát?
             </h2>
             <p className="section-lead">
-              Próbáld ki az árkalkulátort, majd kérj személyes egyeztetést a
-              valós piaci érték meghatározásához.
+              Két ugyanolyan méretű lakás ára is eltérhet. Megnézem, mi teszi
+              egyedivé az otthonodat, és összevetem a hasonló környékbeli ingatlanokkal.
             </p>
-            <ValueCalculator />
+            <ul className="valuation-grid">
+              {[
+                ["Hely és adottságok", "Számít a városrész, az épülettípus, az emelet, az elrendezés, az állapot és az olyan plusz, mint egy erkély vagy garázs."],
+                ["Hasonló ingatlanok", "Környékbeli, összevethető ingatlanokat nézek. A hirdetési árat külön kezelem a tényleges eladási ártól, ha az utóbbi is ismert."],
+                ["Javasolt ársáv", "Átbeszéljük, mely tulajdonságok befolyásolják az árat, és milyen induló ársáv illik az eladási célodhoz."],
+              ].map(([title, detail], i) => (
+                <li key={title}>
+                  <span className="valuation-number" aria-hidden="true">0{i + 1}</span>
+                  <h3>{title}</h3>
+                  <p>{detail}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="valuation-actions">
+              <a className="button primary" href="#kapcsolat">Kérek egy visszahívást</a>
+              <p>Az egyeztetés nem jár megbízási kötelezettséggel.</p>
+            </div>
           </div>
         </section>
         <ProcessSection />
@@ -126,11 +147,10 @@ export default function Home() {
               </h2>
               <div className="rule" />
               <p>
-                Tudd meg, mennyit ér jelenleg az ingatlanod a debreceni és
-                környékbeli piacon!
-                <br />
-                Kérj visszahívást, és röviden egyeztetjük a legfontosabb
-                tudnivalókat egy értékbecsléshez.
+                Add meg a telefonszámod és az ingatlan helyét. Visszahívlak,
+                hogy átbeszéljük a lakás főbb adatait és egyeztessünk a
+                személyes értékbecslésről. Az egyeztetés ingyenes,
+                és nem jár megbízási kötelezettséggel.
               </p>
             </div>
             <LeadForm />

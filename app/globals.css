@@ -1253,3 +1253,72 @@ footer p {
 
 .lead-magnet-cross { margin-top: 1rem; font-size: .95rem; line-height: 1.6; }
 .lead-magnet-cross a { color: var(--green); font-weight: 600; text-decoration: underline; }
+
+/* Személyes értékbecslési módszer */
+.hero-actions .hero-callback-note {
+  margin: 0 0 2px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.hero-actions .hero-contact-name {
+  display: block;
+  margin-top: 5px;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+}
+.valuation-section {
+  padding: clamp(42px, 6vw, 68px) 0;
+  border-top: 1px solid var(--line);
+  background: #f5f4ec;
+}
+.valuation-section .section-inner { max-width: 1040px; }
+.valuation-section .section-title {
+  font-size: clamp(32px, 4vw, 50px);
+  line-height: 1.12;
+  margin: 15px 0 18px;
+}
+.valuation-section .section-lead {
+  max-width: 710px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+.valuation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 30px 0 0;
+}
+.valuation-grid li {
+  background: #fcfaf6;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(18px, 2.4vw, 26px);
+}
+.valuation-number {
+  display: inline-block;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+.valuation-grid h3 { font-size: 23px; margin: 9px 0 10px; }
+.valuation-grid p, .valuation-actions p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.valuation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 26px;
+}
+.valuation-actions .button { white-space: normal; text-align: center; }
+@media (max-width: 720px) { .valuation-grid { grid-template-columns: 1fr; gap: 10px; } }
+@media (max-width: 480px) { .valuation-actions .button { width: 100%; } }

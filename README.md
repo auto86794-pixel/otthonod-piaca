@@ -61,9 +61,9 @@ Böngészőben ellenőrizve: aktív gomb, beviteli mezők, hozzájárulás, hib�
 
 Next.js 16.4.6, React 19.3.1, TypeScript. Node.js legalább 20.9, ajánlott aktuális LTS. A node_modules, .next, .git és a titkos .env.local nem része a csomagnak.
 
-## Lakásár-kalkulátor
+## Lakásár-kalkulátor (korábbi demó)
 
-A benefit szekció után jelenik meg. Az app/ValueCalculator.tsx a felület, az app/lib/valuation.ts tartalmazza a számítást és a módosítható árakat. Minden ár Ft/m²-ben szerepel: a küldött 750-es érték 750 000 Ft/m² mintaárként került be. A mintaárak nem ellenőrzött, aktuális piaci adatok. Ez a változat bemutató; valós értékbecsléshez az árakat és a korrekciókat helyi szakmai adatokkal kell beállítani. A felület ezt a számítás előtt és az eredménynél is jelzi.
+Az alábbi demó kódja és egységtesztje megmaradt, de az éles felületre szánt főoldal nem hívja meg. A helyén a személyes értékbecslés módszere jelenik meg. Az app/ValueCalculator.tsx a felület, az app/lib/valuation.ts tartalmazza a számítást és a módosítható árakat. Minden ár Ft/m²-ben szerepel: a küldött 750-es érték 750 000 Ft/m² mintaárként került be. A mintaárak nem ellenőrzött, aktuális piaci adatok. Ez a változat bemutató; valós értékbecsléshez az árakat és a korrekciókat helyi szakmai adatokkal kell beállítani. A felület ezt a számítás előtt és az eredménynél is jelzi.
 
 A bizonytalan vagy kevert helymegnevezések helyett külön Belváros, Vénkert, Kertváros, egyéb debreceni városrész, Haláp, Józsa és környéki település opciók szerepelnek. Újszentmargita, Hatvan és a bizonytalan „Nagyerő” megnevezés nem kapott önkényes helyi árat.
 
@@ -81,7 +81,7 @@ Ellenőrzés: npm run test:exit. A szimulált teszt ellenőrzi az egyszeri megje
 
 ## Ötlépéses eladási folyamat
 
-Az app/ProcessSection.tsx önálló szerverkomponens. A korábbi háromlépéses szakaszt váltja; a kalkulátor után és a kapcsolati űrlap előtt jelenik meg. A #folyamat hivatkozások az új idővonalra visznek, a szakasz gombja a #kapcsolat űrlapra vezet. A sérült szövegek javítva, az ügyvédi jogi munka külön megnevezve. A mobilos CSS kisebb köröket és térközöket használ, 16 px-es szöveggel.
+Az app/ProcessSection.tsx önálló szerverkomponens. A korábbi háromlépéses szakaszt váltja; az értékbecslési módszer után és a kapcsolati űrlap előtt jelenik meg. A #folyamat hivatkozások az új idővonalra visznek, a szakasz gombja a #kapcsolat űrlapra vezet. A sérült szövegek javítva, az ügyvédi jogi munka külön megnevezve. A mobilos CSS kisebb köröket és térközöket használ, 16 px-es szöveggel.
 
 ## SEO-előkészítés
 
@@ -99,7 +99,7 @@ Ellenőrizve: production build, GYIK állapotváltás és bezárás, ARIA-kapcso
 
 ## PDF útmutató és e-mailes igénylés
 
-Sorrend: hero (a meglévő előnyökkel), kalkulátor, ötlépéses folyamat, GYIK, PDF-igénylés, kapcsolati űrlap. A chat megmaradt, WhatsApp és új telefonszámos elem nem került be.
+Sorrend: hero (a meglévő előnyökkel), értékbecslési módszer, ötlépéses folyamat, GYIK, PDF-igénylés, kapcsolati űrlap. A chat megmaradt, WhatsApp és új telefonszámos elem nem került be.
 
 A négylapos public/otthonod-piaca-5-hiba.pdf saját szerkesztésű eladói útmutató: árazás, fotók, előkészítés, hirdetési adatok, érdeklődők és alku. Az 1-2 milliós hatás nem általánosított állítás: a PDF csak egy 60 millió Ft × 2% = 1,2 millió Ft szemléltető számolást tartalmaz. Az oldal címe nem ígér konkrét árnyereséget. A PDF végén ellenőrzőlista és a kapcsolati szekcióra mutató link van. Újragenerálás: scripts/create-guide.py, Python reportlab és a scriptben megadott DejaVu fontok szükségesek.
 

@@ -12,7 +12,7 @@ const STEPS = [
   {
     emoji: "📸",
     title: "3. Marketing indul",
-    text: "Igényes fotókkal, átgondolt hirdetésszöveggel és egyeztetett hirdetési csatornákon mutatjuk be az ingatlanod a lehetséges vevőknek.",
+    text: "Igényes fotókkal, átgondolt hirdetésszöveggel és egyeztetett hirdetési csatornákon mutatom be az ingatlanod a lehetséges vevőknek.",
   },
   {
     emoji: "🗝️",
