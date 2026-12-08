@@ -1,11 +1,12 @@
-# Frissítés – 1.10 / Útmutató utáni ügyfélút
+# Frissítés – 1.11 / Különálló útmutató- és értékbecslési út
 
 ## Mi változott?
 
-- Sikeres PDF-igénylés után a letöltőgomb mellett jól látható, külön blokk ajánlja fel az ingyenes személyes értékbecslést.
-- A blokk röviden elmagyarázza, miért számítanak az ingatlan egyedi jellemzői az ár meghatározásánál.
-- A még tájékozódó látogató közvetlen linket kap a debreceni lakáseladás menetét bemutató oldalhoz.
-- Az űrlap adatkezelése és küldési folyamata nem változott; nincs új automatikus e-mail vagy hírlevél.
+- Az ingyenes személyes értékbecslés és a PDF-útmutató két külön választható lehetőség marad.
+- Sikeres útmutató-igénylés után csak a PDF megnyitása jelenik meg; nem irányít át a rendszer egy második űrlapra.
+- A PDF új böngészőlapon nyílik meg, ahonnan a látogató le is töltheti.
+- Kikapcsoltam a kilépési felugrót, mert megszakíthatta az útmutató letöltését és az értékbecslési űrlaphoz visszavezető lépést.
+- Nincs automatikus PDF-e-mail vagy hírlevél.
 
 ## Telepítés
 
@@ -17,7 +18,8 @@ npm ci
 npm run build
 ```
 
-3. Hibamentes build után töltsd fel a módosítást GitHubra; a Vercel ezután elkészíti az új deployt.
-4. Az éles oldalon próbáld ki az útmutató igénylését: sikeres visszaigazolás után jelenjen meg a PDF-letöltés, az értékbecslési gomb és a lakáseladási útmutató linkje.
+3. Hibamentes build után töltsd fel a módosítást GitHubra; a Vercel ezután elkészíti az új éles deployt.
+4. Az éles oldalon próbáld ki az útmutató igénylését: siker után kattints a „Megnyitom az útmutatót” gombra. A PDF új lapon kell megjelenjen, közben az oldal az útmutató részen marad.
+5. Az értékbecslést külön, a főoldali értékbecslési gombbal lehet kérni; az útmutató elkérése után nem kötelező újabb űrlapot kitölteni.
 
-Ehhez a módosításhoz nem kell új környezeti változót beállítani. A meglévő Formspree-beállításokat és egyéb projektadatokat őrizd meg.
+A `FORMSPREE_ENDPOINT` production beállítását már hozzáadtam a Vercel projekthez. A meglévő környezeti változókat és projektadatokat őrizd meg.

@@ -50,17 +50,9 @@ export default function LeadMagnetSection() {
           <p className="section-lead">Árazás, fotók, felkészítés és megtekintések: rövid, gyakorlati útmutató debreceni eladóknak, ellenőrzőlistával. Ingyenesen letölthető PDF.</p>
           {sent ? (
             <div className="lead-magnet-success" role="status" ref={successRef} tabIndex={-1}>
-              <h3>Köszönjük! Az útmutató letölthető.</h3>
-              <p>Kattints a gombra a PDF mentéséhez. {contact ? "Az egyszeri e-mailes megkeresést is kérted; ez nem automatikus hírlevél-feliratkozás." : "Nem kértél e-mailes megkeresést."}</p>
-              <a className="button primary" href={PDF_URL} download>Letöltöm az útmutatót</a>
-              <div className="lead-magnet-next-step">
-                <p className="eyebrow">HA ELADÁSON GONDOLKODSZ</p>
-                <h4>Az útmutató általános. Az árat az ingatlanod részletei döntik el.</h4>
-                <p>Városrész, állapot, emelet, erkély – személyes egyeztetésen átbeszéljük, milyen ársáv lehet reális a te lakásodnál.</p>
-                <a className="button primary" href="#kapcsolat">Kérek ingyenes személyes értékbecslést <span aria-hidden="true">→</span></a>
-                <p className="lead-magnet-commitment">Ingyenes és kötelezettségmentes egyeztetés.</p>
-              </div>
-              <p className="lead-magnet-cross">Még csak tájékozódsz? <a href="/lakaseladas-debrecen">Olvasd el a debreceni lakáseladás menetét</a>.</p>
+              <h3>Köszönjük! Az útmutató megnyitható.</h3>
+              <p>A gombra kattintva a PDF új lapon nyílik meg, ahonnan le is töltheted. {contact ? "Az egyszeri e-mailes megkeresést is kérted; ez nem automatikus hírlevél-feliratkozás." : "Nem kértél e-mailes megkeresést."}</p>
+              <a className="button primary guide-open-button" href={PDF_URL} target="_blank" rel="noopener noreferrer">Megnyitom az útmutatót <span aria-hidden="true">↗</span></a>
             </div>
           ) : (
             <form className="lead-magnet-form" onSubmit={handleSubmit} aria-busy={busy}>
@@ -72,7 +64,7 @@ export default function LeadMagnetSection() {
               <div className="trap" aria-hidden="true"><label htmlFor="guide-website">Weboldal</label><input id="guide-website" name="website" tabIndex={-1} autoComplete="off" /></div>
               <label className="lead-magnet-consent"><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} required /><span>Elolvastam az <a href="/adatkezeles" target="_blank" rel="noreferrer">adatkezelési tájékoztatót</a>, és hozzájárulok az e-mail-címem kezeléséhez az útmutató igénylésének rögzítéséhez.</span></label>
               <label className="lead-magnet-consent"><input type="checkbox" checked={contact} onChange={event => setContact(event.target.checked)} /><span>Kérek egy egyszeri e-mailes megkeresést is a lakásom eladásával kapcsolatban. (Nem kötelező.)</span></label>
-              <p className="lead-magnet-note">A PDF itt, az oldalon válik letölthetővé. Nem küldünk automatikus e-mailt vagy hírlevelet.</p>
+              <p className="lead-magnet-note">A PDF az oldalon nyílik meg a sikeres igénylés után. Nem küldünk automatikus e-mailt vagy hírlevelet.</p>
               {error && <p className="form-error" role="alert">{error}</p>}
             </form>
           )}

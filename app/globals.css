@@ -1250,17 +1250,9 @@ footer p {
 .lead-magnet-success { margin-top: 22px; padding: 22px; background: #eef1e4; border: 1px solid var(--line); border-radius: 16px; }
 .lead-magnet-success h3 { margin: 0 0 10px; font-size: 23px; }
 .lead-magnet-success p { font-size: 16px; line-height: 1.6; }
-.lead-magnet-next-step { margin-top: 22px; padding: 22px; border: 1px solid #d5dcc8; border-radius: 14px; background: #fffefa; }
-.lead-magnet-next-step .eyebrow { margin: 0 0 8px; font-size: 12px; letter-spacing: .1em; }
-.lead-magnet-next-step h4 { margin: 0 0 8px; font-family: Georgia, serif; font-size: clamp(20px, 2.4vw, 26px); font-weight: 500; line-height: 1.3; }
-.lead-magnet-next-step > p:not(.eyebrow):not(.lead-magnet-commitment) { margin: 0 0 16px; color: var(--muted); }
-.lead-magnet-next-step .button { width: fit-content; max-width: 100%; }
-.lead-magnet-success .lead-magnet-commitment { margin: 9px 0 0; color: var(--muted); font-size: 13px; }
+.guide-open-button { width: fit-content; max-width: 100%; }
 @media (max-width: 760px) { .lead-magnet-inner { grid-template-columns: 1fr; gap: 32px; } .guide-preview { max-width: 260px; width: 100%; margin: 0 auto; } .lead-magnet-section { padding: 42px 0; } }
-@media (max-width: 480px) { .lead-magnet-fields .button, .lead-magnet-next-step .button { width: 100%; justify-content: space-between; } }
-
-.lead-magnet-cross { margin-top: 1rem; font-size: .95rem; line-height: 1.6; }
-.lead-magnet-cross a { color: var(--green); font-weight: 600; text-decoration: underline; }
+@media (max-width: 480px) { .lead-magnet-fields .button, .guide-open-button { width: 100%; justify-content: space-between; } }
 
 /* Személyes értékbecslési módszer */
 .hero-actions .hero-callback-note {
