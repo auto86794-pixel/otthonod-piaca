@@ -1,3 +1,5 @@
+import TrackedCta from "./TrackedCta";
+
 const STEPS = [
   {
     emoji: "⚡",
@@ -42,7 +44,7 @@ export default function ProcessSection() {
           ))}
         </ol>
         <div className="process-cta">
-          <a href="#kapcsolat" className="button primary">Kezdjünk az ingyenes értékbecsléssel</a>
+          <TrackedCta href="#kapcsolat" className="button primary" location="process">Kezdjünk az ingyenes értékbecsléssel</TrackedCta>
         </div>
       </div>
     </section>

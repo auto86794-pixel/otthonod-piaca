@@ -89,17 +89,21 @@ Magyar SEO-cím és címsablon, személyes értékbecsléshez igazított leírá
 
 A generált production HTML-ben ellenőrizve: cím, canonical, OG-siteName, Twitter-kártya, adatkezelési címsablon és noindex. Build hibamentes. A domain csatlakoztatása, HTTPS és Search Console-beküldés későbbi lépés.
 
+## Lakáseladás Debrecenben – külön SEO-oldal
+
+Az `/lakaseladas-debrecen` oldal a már értékesítést tervező tulajdonosnak szól. Saját meta címet, leírást és canonical URL-t kapott, bekerült a fő navigációba és az XML sitemapbe. Az oldalon helyi értékbecslési szempontok, az ötlépéses folyamat, a közzétett jutalékfeltételek és visszahívási űrlap szerepel. A panellakás-értékbecslés témájú második oldal még nem készült el.
+
 ## GYIK és Analytics
 
 A hatkérdéses GYIK az eladási folyamat után, az űrlap előtt található. Egyszerre egy válasz nyitott, újabb kattintással az is bezárható. Natív gombok, aria-expanded és aria-controls, rejtett válaszpanelek, hosszkorlát nélküli válaszok. A FAQPage JSON-LD ugyanazokat a kérdéseket és válaszokat tartalmazza; nem ígér keresőbeli kiemelt találatot. A végleges jutalék- és költségfeltételeknek egyezniük kell a közzétett válaszokkal.
 
-Az @vercel/analytics csomag és az Analytics komponens bekerült a layoutba, a widgetek után. A Vercel projekt Analytics / Web Analytics részében külön engedélyezni kell a mérést, majd szükség esetén új deployment. A szolgáltatói adatgyűjtés és a dashboard megjelenése nem volt élőben ellenőrizhető. Nem adtunk hozzá saját eseményeket, űrlap- vagy chattartalmat. Az adatkezelési oldal kiegészült a mérés megnevezésével.
+Az @vercel/analytics csomag és az Analytics komponens bekerült a layoutba, a widgetek után. A Vercel projekt Analytics / Web Analytics részében külön engedélyezni kell a mérést. Saját események rögzítik az értékbecslési CTA kattintását, a visszahívási űrlap sikerét és a PDF-igénylés sikerét. Az események nem tartalmaznak nevet, telefonszámot vagy e-mail-címet. A Vercel dokumentációja szerint az egyedi eseményekhez Pro vagy Enterprise csomag szükséges. A szolgáltatói adatgyűjtés és a dashboard megjelenése élőben nincs ellenőrizve. Az egyeztetett időpontot és a létrejött megbízást a CRM-ben vagy táblázatban kell külön vezetni.
 
 Ellenőrizve: production build, GYIK állapotváltás és bezárás, ARIA-kapcsolatok, látható válaszokkal egyező JSON-LD, valamint a korábbi négy funkcionális teszt. npm run test:faq. Kézi mobilos és böngészős megjelenési teszt még szükséges.
 
 ## PDF útmutató és e-mailes igénylés
 
-Sorrend: hero (a meglévő előnyökkel), értékbecslési módszer, ötlépéses folyamat, GYIK, PDF-igénylés, kapcsolati űrlap. A chat megmaradt, WhatsApp és új telefonszámos elem nem került be.
+Sorrend: hero, értékbecslési módszer, ötlépéses folyamat, GYIK, visszahívási űrlap, PDF-igénylés. A chat megmaradt, WhatsApp és új telefonszámos elem nem került be.
 
 A négylapos public/otthonod-piaca-5-hiba.pdf saját szerkesztésű eladói útmutató: árazás, fotók, előkészítés, hirdetési adatok, érdeklődők és alku. Az 1-2 milliós hatás nem általánosított állítás: a PDF csak egy 60 millió Ft × 2% = 1,2 millió Ft szemléltető számolást tartalmaz. Az oldal címe nem ígér konkrét árnyereséget. A PDF végén ellenőrzőlista és a kapcsolati szekcióra mutató link van. Újragenerálás: scripts/create-guide.py, Python reportlab és a scriptben megadott DejaVu fontok szükségesek.
 

@@ -5,6 +5,7 @@ import LeadForm from "./LeadForm";
 import ProcessSection from "./ProcessSection";
 import FaqSection from "./FaqSection";
 import LeadMagnetSection from "./LeadMagnetSection";
+import TrackedCta from "./TrackedCta";
 export const metadata: Metadata = {
   alternates: { canonical: "https://otthonodpiaca.hu/" },
 };
@@ -32,11 +33,12 @@ export default function Home() {
           <nav aria-label="Fő navigáció">
             <a href="#miert">Miért velem?</a>
             <a href="#folyamat">Így dolgozom</a>
+            <a href="/lakaseladas-debrecen">Lakáseladás</a>
             <a href="#kapcsolat">Kapcsolat</a>
           </nav>
-          <a className="button primary header-cta" href="#kapcsolat">
+          <TrackedCta className="button primary header-cta" href="#kapcsolat" location="header">
             Értékbecslést kérek
-          </a>
+          </TrackedCta>
         </div>
       </header>
       <main id="tartalom">
@@ -50,13 +52,13 @@ export default function Home() {
             </p>
             <div className="rule" />
             <h1>Eladod a lakásod?<br />Tudd meg,<br />mennyit ér.</h1>
-            <p className="hero-description">Ingyenes, személyes értékbecslés Debrecenben és környékén. Átgondolt árazás és támogatás az első egyeztetéstől a kulcsátadásig.</p>
+            <p className="hero-description">Ingyenes, személyes értékbecslés Debrecenben és környékén. Átbeszéljük, milyen ársávban érdemes meghirdetned a lakásod, és mi indokolja ezt az árat. Az első egyeztetéstől a kulcsátadásig támogatlak.</p>
             <div className="hero-actions">
-              <a className="button primary" href="#kapcsolat" aria-describedby="hero-callback-note">
+              <TrackedCta className="button primary" href="#kapcsolat" location="hero" aria-describedby="hero-callback-note">
                 Kérem az értékbecslést <span aria-hidden="true">→</span>
-              </a>
+              </TrackedCta>
               <p className="hero-callback-note" id="hero-callback-note">
-                <strong>Ingyenes és kötelezettségmentes.</strong> Visszahívlak, és egyeztetünk.
+                <strong>Ingyenes és kötelezettségmentes.</strong> Add meg a telefonszámod, és visszahívlak, hogy időpontot egyeztessünk.
                 {contactName && <span className="hero-contact-name">{contactName} · ingatlanközvetítő</span>}
               </p>
               <a className="button secondary" href="#folyamat">
@@ -129,14 +131,13 @@ export default function Home() {
               ))}
             </ul>
             <div className="valuation-actions">
-              <a className="button primary" href="#kapcsolat">Kérek egy visszahívást</a>
+              <TrackedCta className="button primary" href="#kapcsolat" location="valuation">Kérek egy visszahívást</TrackedCta>
               <p>Az egyeztetés nem jár megbízási kötelezettséggel.</p>
             </div>
           </div>
         </section>
         <ProcessSection />
         <FaqSection />
-        <LeadMagnetSection />
         <section id="kapcsolat" className="contact-section">
           <div className="contact-inner wrap">
             <div className="contact-copy">
@@ -156,6 +157,7 @@ export default function Home() {
             <LeadForm />
           </div>
         </section>
+        <LeadMagnetSection />
       </main>
       <footer className="wrap">
         <div>

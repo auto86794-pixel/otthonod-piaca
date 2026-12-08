@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import { track } from "@vercel/analytics";
 export default function LeadForm() {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -34,8 +35,9 @@ export default function LeadForm() {
             );
           if (result?.ok !== true) throw new Error("Nem érkezett sikeres visszaigazolás. Kérjük, próbáld újra később.");
           setSuccess(true);
+          track("callback_form_success");
           setStatus(
-            "Köszönjük a megkeresésed! A megadott telefonszámon jelentkezünk.",
+            "Köszönöm a megkeresésed! Visszahívlak, hogy időpontot egyeztessünk a személyes értékbecslésre.",
           );
           form.reset();
           window.requestAnimationFrame(() => successRef.current?.focus());
