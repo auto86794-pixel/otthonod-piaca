@@ -63,9 +63,16 @@ export async function POST(req: NextRequest) {
   const name = cleanText(fields.name);
   const phone = cleanPhone(fields.phone);
   const location = cleanText(fields.location);
+  const landingPage = fields.landing_page === undefined ? "/" : fields.landing_page;
+  const allowedLandingPages = new Set([
+    "/",
+    "/lakaseladas-debrecen",
+    "/mennyit-er-egy-panellakas-debrecen",
+  ]);
   if (!isValidName(name)) return reply("Kérjük, add meg a neved (2–80 karakter).", 400);
   if (!phone) return reply("Kérjük, add meg a magyar telefonszámod (pl. +36 30 123 4567).", 400);
   if (!isValidLocation(location)) return reply("Kérjük, add meg az ingatlan helyét (2–120 karakter, pl. Debrecen, Hatvan utca).", 400);
+  if (typeof landingPage !== "string" || !allowedLandingPages.has(landingPage)) return reply("A küldés nem sikerült. Kérjük, frissítsd az oldalt, és próbáld újra.", 400);
   if (fields.consent !== "yes") return reply("Kérjük, fogadd el az adatkezelési tájékoztatót és a kapcsolatfelvételt.", 400);
   const requestedAt = new Date().toISOString();
 
@@ -77,12 +84,13 @@ export async function POST(req: NextRequest) {
         name,
         phone,
         location,
+        landing_page: landingPage,
         source: "callback-form",
         consent: "Hozzájárulok a megadott adataim kezeléséhez a visszahívás céljából.",
         consent_version: "callback-v1",
         requested_at: requestedAt,
         _subject: "Új visszahíváskérés – Otthonod Piaca",
-        message: `Név: ${name}\nTelefonszám: ${phone}\nIngatlan helye: ${location}\nForrás: callback-form\nAdatkezelési hozzájárulás: igen\nIdőpont (UTC): ${requestedAt}`,
+        message: `Név: ${name}\nTelefonszám: ${phone}\nIngatlan helye: ${location}\nForrás: callback-form\nÉrkezési oldal: ${landingPage}\nAdatkezelési hozzájárulás: igen\nIdőpont (UTC): ${requestedAt}`,
       }),
       signal: AbortSignal.timeout(15000),
       cache: "no-store",

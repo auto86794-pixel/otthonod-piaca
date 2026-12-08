@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Brand from "../Brand";
 import LeadForm from "../LeadForm";
-import TrackedCta from "../TrackedCta";
+import CtaLink from "../CtaLink";
 
 export const metadata: Metadata = {
   title: "Lakáseladás Debrecenben – segítség az értékesítéshez",
@@ -65,9 +65,9 @@ export default function LakáseladásDebrecenben() {
             <a href="/#folyamat">Az értékesítés menete</a>
             <a href="/#gyik">Gyakori kérdések</a>
           </nav>
-          <TrackedCta className="button primary header-cta" href="#kapcsolat" location="seller-seo-page-header">
+          <CtaLink className="button primary header-cta" href="#kapcsolat">
             Visszahívást kérek
-          </TrackedCta>
+          </CtaLink>
         </div>
       </header>
       <main id="tartalom">
@@ -81,9 +81,9 @@ export default function LakáseladásDebrecenben() {
                 Eladnád a lakásod? Induljunk egy ingyenes, személyes értékbecsléssel. Helyi összehasonlítás alapján átbeszéljük, milyen ársávban érdemes meghirdetned, és mi indokolja ezt az árat.
               </p>
               <div className="hero-actions">
-                <TrackedCta className="button primary" href="#kapcsolat" location="seller-seo-page-hero">
+                <CtaLink className="button primary" href="#kapcsolat">
                   Kérek egy visszahívást <span aria-hidden="true">→</span>
-                </TrackedCta>
+                </CtaLink>
                 <p className="hero-callback-note"><strong>Az értékbecslés ingyenes és kötelezettségmentes.</strong> Add meg a telefonszámod, és visszahívlak, hogy időpontot egyeztessünk.</p>
               </div>
             </div>
@@ -127,7 +127,7 @@ export default function LakáseladásDebrecenben() {
               ))}
             </ol>
             <div className="process-cta">
-              <TrackedCta className="button primary" href="#kapcsolat" location="seller-seo-page-process">Kezdjük egy ingyenes értékbecsléssel</TrackedCta>
+              <CtaLink className="button primary" href="#kapcsolat">Kezdjük egy ingyenes értékbecsléssel</CtaLink>
             </div>
           </div>
         </section>
@@ -169,7 +169,7 @@ export default function LakáseladásDebrecenben() {
               <div className="rule" />
               <p>Add meg a telefonszámod és az ingatlan helyét. Visszahívlak, hogy időpontot egyeztessünk a személyes értékbecslésre. A beszélgetés ingyenes, és nem jár megbízási kötelezettséggel.</p>
             </div>
-            <LeadForm />
+            <LeadForm landingPage="/lakaseladas-debrecen" />
           </div>
         </section>
       </main>

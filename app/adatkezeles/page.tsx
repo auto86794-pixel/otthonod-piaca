@@ -29,9 +29,10 @@ export default function Privacy() {
           </p>
           <h2>A kapcsolatfelvétel célja és adatai</h2>
           <p>
-            A visszahíváskérő űrlapon megadott nevet, telefonszámot és az
-            ingatlan helyét az érdeklődés megválaszolására és az ingatlannal
-            kapcsolatos személyes egyeztetésre használjuk. A kapcsolatfelvétel
+            A visszahíváskérő űrlapon megadott nevet, telefonszámot, az ingatlan
+            helyét és az érdeklődés forrásául szolgáló oldal címét az érdeklődés
+            megválaszolására és az ingatlannal kapcsolatos személyes egyeztetésre
+            használjuk. A kapcsolatfelvétel
             hozzájáruláson alapul, nem jelent hírlevél-feliratkozást.
           </p>
           <h2>Továbbítás és megőrzés</h2>
@@ -60,8 +61,8 @@ export default function Privacy() {
       )}
       <h2>Az űrlapadatok továbbítása</h2>
       <p>
-        A visszahíváskérő űrlapon megadott nevet, telefonszámot, az ingatlan helyét
-        és a hozzájárulást a Formspree szolgáltatásának továbbítjuk. A beküldés a
+        A visszahíváskérő űrlapon megadott nevet, telefonszámot, az ingatlan helyét,
+        az érkezési oldal címét és a hozzájárulást a Formspree szolgáltatásának továbbítjuk. A beküldés a
         szolgáltatás felületén tárolódik, és a beállított kapcsolattartónak
         e-mail-értesítés küldhető róla. Az adatokat a kapcsolatfelvétel és az
         ingatlannal kapcsolatos egyeztetés céljára használjuk; ez nem

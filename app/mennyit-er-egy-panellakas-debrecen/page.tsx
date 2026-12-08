@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Brand from "../Brand";
 import LeadForm from "../LeadForm";
-import TrackedCta from "../TrackedCta";
+import CtaLink from "../CtaLink";
 
 export const metadata: Metadata = {
   title: "Mennyit ér egy panellakás Debrecenben?",
@@ -67,9 +67,9 @@ export default function PanellakasDebrecen() {
             <a href="/lakaseladas-debrecen">Lakáseladás</a>
             <a href="/#gyik">Gyakori kérdések</a>
           </nav>
-          <TrackedCta className="button primary header-cta" href="#kapcsolat" location="panel-seo-page-header">
+          <CtaLink className="button primary header-cta" href="#kapcsolat">
             Visszahívást kérek
-          </TrackedCta>
+          </CtaLink>
         </div>
       </header>
       <main id="tartalom">
@@ -83,9 +83,9 @@ export default function PanellakasDebrecen() {
                 Nincs minden lakásra érvényes egységes ár. A városrész, az épület, az emelet, az állapot és az erkély is alakíthatja az értéket. Személyes értékbecslésen összevetjük ezeket a szempontokat a hasonló helyi ingatlanokkal.
               </p>
               <div className="hero-actions">
-                <TrackedCta className="button primary" href="#kapcsolat" location="panel-seo-page-hero">
+                <CtaLink className="button primary" href="#kapcsolat">
                   Kérek ingyenes értékbecslést <span aria-hidden="true">→</span>
-                </TrackedCta>
+                </CtaLink>
                 <p className="hero-callback-note"><strong>Az egyeztetés ingyenes és kötelezettségmentes.</strong> Add meg a telefonszámod, és visszahívlak, hogy időpontot egyeztessünk.</p>
               </div>
             </div>
@@ -130,7 +130,7 @@ export default function PanellakasDebrecen() {
               <li className="process-step"><span className="process-emoji" aria-hidden="true">03</span><div><h3>Átbeszéljük az induló ársávot</h3><p>Megnézzük, milyen árszint illik a lakás adottságaihoz és az eladási célodhoz.</p></div></li>
             </ol>
             <div className="process-cta">
-              <TrackedCta className="button primary" href="#kapcsolat" location="panel-seo-page-method">Átbeszélem veled a lakásom árát</TrackedCta>
+              <CtaLink className="button primary" href="#kapcsolat">Átbeszélem veled a lakásom árát</CtaLink>
             </div>
           </div>
         </section>
@@ -160,7 +160,7 @@ export default function PanellakasDebrecen() {
               <p>Add meg a telefonszámod és a lakás helyét. Visszahívlak, hogy időpontot egyeztessünk. A személyes értékbecslés ingyenes, és nem jár megbízási kötelezettséggel.</p>
               <p className="faq-more"><a href="/#ertekbecsles">Így készül a személyes értékbecslés</a></p>
             </div>
-            <LeadForm />
+            <LeadForm landingPage="/mennyit-er-egy-panellakas-debrecen" />
           </div>
         </section>
       </main>

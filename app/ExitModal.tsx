@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { track } from "@vercel/analytics";
 
 const SESSION_KEY = "exitModalShown";
 
@@ -72,7 +71,6 @@ export default function ExitModal() {
 
   function close() { setOpen(false); }
   function scrollToForm() {
-    track("valuation_cta_click", { location: "exit-modal" });
     close();
     const form = document.getElementById("kapcsolat");
     form?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });

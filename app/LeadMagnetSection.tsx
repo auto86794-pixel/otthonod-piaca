@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { track } from "@vercel/analytics";
 
 const PDF_URL = "/otthonod-piaca-5-hiba.pdf";
 
@@ -32,7 +31,6 @@ export default function LeadMagnetSection() {
       const result = await response.json();
       if (!response.ok || result.ok !== true) throw new Error(result.error || "Nem érkezett sikeres visszaigazolás. Próbáld újra később.");
       setSent(true);
-      track("pdf_guide_request_success");
       window.requestAnimationFrame(() => successRef.current?.focus());
     } catch (err) {
       setError(err instanceof Error && err.name !== "TimeoutError" && err.name !== "SyntaxError" && err.name !== "TypeError" ? err.message : "A küldést nem sikerült visszaigazolni. Lehetséges, hogy már megérkezett; kérjük, ne küldd el azonnal újra.");

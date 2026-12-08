@@ -1,4 +1,4 @@
-import TrackedCta from "./TrackedCta";
+import CtaLink from "./CtaLink";
 
 const STEPS = [
   {
@@ -44,7 +44,7 @@ export default function ProcessSection() {
           ))}
         </ol>
         <div className="process-cta">
-          <TrackedCta href="#kapcsolat" className="button primary" location="process">Kezdjünk az ingyenes értékbecsléssel</TrackedCta>
+          <CtaLink href="#kapcsolat" className="button primary">Kezdjünk az ingyenes értékbecsléssel</CtaLink>
         </div>
       </div>
     </section>

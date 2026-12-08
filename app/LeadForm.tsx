@@ -1,7 +1,9 @@
 "use client";
 import { useRef, useState } from "react";
-import { track } from "@vercel/analytics";
-export default function LeadForm() {
+
+type LandingPage = "/" | "/lakaseladas-debrecen" | "/mennyit-er-egy-panellakas-debrecen";
+
+export default function LeadForm({ landingPage }: { landingPage: LandingPage }) {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -35,7 +37,6 @@ export default function LeadForm() {
             );
           if (result?.ok !== true) throw new Error("Nem érkezett sikeres visszaigazolás. Kérjük, próbáld újra később.");
           setSuccess(true);
-          track("callback_form_success");
           setStatus(
             "Köszönöm a megkeresésed! Visszahívlak, hogy időpontot egyeztessünk a személyes értékbecslésre.",
           );
@@ -62,6 +63,7 @@ export default function LeadForm() {
         </div>
       ) : (
         <>
+          <input type="hidden" name="landing_page" value={landingPage} />
           <label htmlFor="name">
             Név <span>*</span>
           </label>
