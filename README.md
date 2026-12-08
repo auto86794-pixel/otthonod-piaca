@@ -91,7 +91,9 @@ A generált production HTML-ben ellenőrizve: cím, canonical, OG-siteName, Twit
 
 ## Lakáseladás Debrecenben – külön SEO-oldal
 
-Az `/lakaseladas-debrecen` oldal a már értékesítést tervező tulajdonosnak szól. Saját meta címet, leírást és canonical URL-t kapott, bekerült a fő navigációba és az XML sitemapbe. Az oldalon helyi értékbecslési szempontok, az ötlépéses folyamat, a közzétett jutalékfeltételek és visszahívási űrlap szerepel. A panellakás-értékbecslés témájú második oldal még nem készült el.
+Az `/lakaseladas-debrecen` oldal a már értékesítést tervező tulajdonosnak szól. Saját meta címet, leírást és canonical URL-t kapott, bekerült a fő navigációba és az XML sitemapbe. Az oldalon helyi értékbecslési szempontok, az ötlépéses folyamat, a közzétett jutalékfeltételek és visszahívási űrlap szerepel.
+
+Az `/mennyit-er-egy-panellakas-debrecen` oldal az ártámpontokat kereső látogatóknak szól. Bemutatja a debreceni panellakások értékét befolyásoló tényezőket és az összehasonlítás módszerét. Nem közöl általános négyzetméterárat ellenőrzött, aktuális adat nélkül. Ez az oldal is saját meta-adatokat, canonical címet, GYIK-jelölést, visszahívási űrlapot és sitemap-bejegyzést kapott.
 
 ## GYIK és Analytics
 

@@ -109,6 +109,7 @@ export default function LakáseladásDebrecenben() {
               <a className="button secondary" href="/#ertekbecsles">Az értékbecslés módszere</a>
               <p>Az értékbecslés személyes egyeztetés, nem automatikus online kalkuláció.</p>
             </div>
+            <p className="faq-more">Panellakást adnál el? Olvasd el, <a href="/mennyit-er-egy-panellakas-debrecen">milyen tényezők alakítják egy debreceni panellakás árát</a>.</p>
           </div>
         </section>
 

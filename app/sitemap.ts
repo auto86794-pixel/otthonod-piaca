@@ -11,5 +11,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: "https://otthonodpiaca.hu/mennyit-er-egy-panellakas-debrecen",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
   ];
 }

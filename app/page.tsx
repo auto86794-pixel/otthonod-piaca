@@ -34,6 +34,7 @@ export default function Home() {
             <a href="#miert">Miért velem?</a>
             <a href="#folyamat">Így dolgozom</a>
             <a href="/lakaseladas-debrecen">Lakáseladás</a>
+            <a href="/mennyit-er-egy-panellakas-debrecen">Panellakás ára</a>
             <a href="#kapcsolat">Kapcsolat</a>
           </nav>
           <TrackedCta className="button primary header-cta" href="#kapcsolat" location="header">
