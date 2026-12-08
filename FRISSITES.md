@@ -1,27 +1,23 @@
-# Frissítés - 1.9 / Űrlapfinomítás
+# Frissítés – 1.10 / Útmutató utáni ügyfélút
 
-1. Másold a ZIP tartalmát az F:\otthonod-piaca mappába felülírással; a .env.local és .git maradjon meg.
-2. A meglévő .env.local végére add hozzá (az AI_API_KEY és egyéb adatok megőrzésével):
+## Mi változott?
 
-```env
-FORMSPREE_ENDPOINT=https://formspree.io/f/myewzjjg
-FORMSPREE_CALLBACK_ENDPOINT=https://formspree.io/f/myewzjjg
-```
+- Sikeres PDF-igénylés után a letöltőgomb mellett jól látható, külön blokk ajánlja fel az ingyenes személyes értékbecslést.
+- A blokk röviden elmagyarázza, miért számítanak az ingatlan egyedi jellemzői az ár meghatározásánál.
+- A még tájékozódó látogató közvetlen linket kap a debreceni lakáseladás menetét bemutató oldalhoz.
+- Az űrlap adatkezelése és küldési folyamata nem változott; nincs új automatikus e-mail vagy hírlevél.
 
-3. Ugyanezt a két változót a Vercel projekt Settings / Environment Variables részében is add meg a használt környezetekhez. Ez szükséges az éles küldéshez! A .env.local nem kerül a Vercelbe Gitből.
-4. CMD:
+## Telepítés
+
+1. A ZIP tartalmát másold az `F:\otthonod-piaca` projektmappába felülírással. A `.env.local` és a `.git` mappa maradjon meg.
+2. A projektmappában futtasd:
 
 ```cmd
-cd /d F:\otthonod-piaca
 npm ci
-npm run test:interest
-npm run test:callback-ui
-npm run test:lead
-npm run test:lead-ui
 npm run build
 ```
 
-5. Hibamentes build után Git, majd új Vercel deployment (az env mentése után).
-6. Éles saját próba mindkét űrlappal: visszahívásnál próbáld a 06 30 123 4567 alakot a saját számoddal; ellenőrizd a +36 alakot a Formspree-bejegyzésben. A teszteléshez saját, hívható számodat használd. PDF-igénylés után megjelenik a visszahíváslink.
+3. Hibamentes build után töltsd fel a módosítást GitHubra; a Vercel ezután elkészíti az új deployt.
+4. Az éles oldalon próbáld ki az útmutató igénylését: sikeres visszaigazolás után jelenjen meg a PDF-letöltés, az értékbecslési gomb és a lakáseladási útmutató linkje.
 
-Hiányzó vagy hibás env-nél a szerver 503-as választ ad. Ez szándékos: hibás beállításnál nem küld másik célra.
+Ehhez a módosításhoz nem kell új környezeti változót beállítani. A meglévő Formspree-beállításokat és egyéb projektadatokat őrizd meg.

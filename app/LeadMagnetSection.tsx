@@ -53,7 +53,14 @@ export default function LeadMagnetSection() {
               <h3>Köszönjük! Az útmutató letölthető.</h3>
               <p>Kattints a gombra a PDF mentéséhez. {contact ? "Az egyszeri e-mailes megkeresést is kérted; ez nem automatikus hírlevél-feliratkozás." : "Nem kértél e-mailes megkeresést."}</p>
               <a className="button primary" href={PDF_URL} download>Letöltöm az útmutatót</a>
-              <p className="lead-magnet-cross">Most már tudod, mire érdemes figyelni – <a href="#kapcsolat">kérj visszahívást</a>, és személyesen is átnézzük a te esetedet.</p>
+              <div className="lead-magnet-next-step">
+                <p className="eyebrow">HA ELADÁSON GONDOLKODSZ</p>
+                <h4>Az útmutató általános. Az árat az ingatlanod részletei döntik el.</h4>
+                <p>Városrész, állapot, emelet, erkély – személyes egyeztetésen átbeszéljük, milyen ársáv lehet reális a te lakásodnál.</p>
+                <a className="button primary" href="#kapcsolat">Kérek ingyenes személyes értékbecslést <span aria-hidden="true">→</span></a>
+                <p className="lead-magnet-commitment">Ingyenes és kötelezettségmentes egyeztetés.</p>
+              </div>
+              <p className="lead-magnet-cross">Még csak tájékozódsz? <a href="/lakaseladas-debrecen">Olvasd el a debreceni lakáseladás menetét</a>.</p>
             </div>
           ) : (
             <form className="lead-magnet-form" onSubmit={handleSubmit} aria-busy={busy}>
